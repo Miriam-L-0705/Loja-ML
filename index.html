@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Painel de Produtos ML | Pelúcias Sanrio</title>
+    <meta name="description" content="Loja de pelúcias macias da Sanrio: Cinnamoroll, Hello Kitty e Kuromi. Veja o estoque, monte seu carrinho e finalize a compra.">
+    <meta name="theme-color" content="#fff0f5">
+
+    <link rel="icon" type="image/png" sizes="64x64" href="img/favicon.png">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <a class="pular-conteudo" href="#listaProdutos">Pular para os produtos</a>
+
+    <header class="topo" id="topo">
+        <div class="titulo">
+            <h1>Painel de Produtos ML</h1>
+            <p>Pelúcias macias para abraçar</p>
+        </div>
+        <button class="btn-carrinho" id="abrirCarrinho" type="button"
+                aria-label="Abrir carrinho, 0 itens" aria-controls="carrinho" aria-expanded="false">
+            <span class="icone-carrinho" aria-hidden="true">🛒</span>
+            <span class="contador" id="contadorCarrinho" aria-hidden="true">0</span>
+        </button>
+    </header>
+
+    <main id="principal">
+        <section class="container" id="listaProdutos" aria-label="Lista de produtos">
+            <article class="opcoes" data-id="cinnamoroll" data-nome="Pelúcia Cinnamoroll" data-preco="79.90" data-estoque="5">
+                <div class="moldura">
+                    <picture>
+                        <source srcset="img/cinnamoroll.webp" type="image/webp">
+                        <img src="img/cinnamoroll.jpg" alt="Pelúcia Cinnamoroll rosa, sentada, com colete pink"
+                             width="480" height="480" fetchpriority="high" decoding="async">
+                    </picture>
+                    <span class="selo-estoque">5 em estoque</span>
+                </div>
+                <h2>Pelúcia Cinnamoroll</h2>
+                <p class="preco">R$&nbsp;79,90</p>
+
+                <button class="btn-info" type="button" aria-expanded="false">Ver informações</button>
+                <div class="detalhes escondido">
+                    <p><strong>Tamanho:</strong> 30 cm</p>
+                    <p><strong>Material:</strong> Algodão hipoalergênico</p>
+                </div>
+
+                <div class="acoes">
+                    <button class="btn-comprar" type="button">Comprar</button>
+                    <button class="btn-devolver" type="button" disabled>Devolver</button>
+                </div>
+            </article>
+
+            <article class="opcoes" data-id="hello-kitty" data-nome="Pelúcia Hello Kitty" data-preco="69.90" data-estoque="8">
+                <div class="moldura">
+                    <picture>
+                        <source srcset="img/hello-kitty.webp" type="image/webp">
+                        <img src="img/hello-kitty.jpg" alt="Pelúcia Hello Kitty com laço vermelho e macacão azul"
+                             width="480" height="480" loading="lazy" decoding="async">
+                    </picture>
+                    <span class="selo-estoque">8 em estoque</span>
+                </div>
+                <h2>Pelúcia Hello Kitty</h2>
+                <p class="preco">R$&nbsp;69,90</p>
+
+                <button class="btn-info" type="button" aria-expanded="false">Ver informações</button>
+                <div class="detalhes escondido">
+                    <p><strong>Tamanho:</strong> 25 cm</p>
+                    <p><strong>Material:</strong> Algodão hipoalergênico</p>
+                </div>
+
+                <div class="acoes">
+                    <button class="btn-comprar" type="button">Comprar</button>
+                    <button class="btn-devolver" type="button" disabled>Devolver</button>
+                </div>
+            </article>
+
+            <article class="opcoes" data-id="kuromi" data-nome="Pelúcia Kuromi" data-preco="74.90" data-estoque="3">
+                <div class="moldura">
+                    <picture>
+                        <source srcset="img/kuromi.webp" type="image/webp">
+                        <img src="img/kuromi.jpg" alt="Pelúcia Kuromi rosa com saia de babados"
+                             width="480" height="480" loading="lazy" decoding="async">
+                    </picture>
+                    <span class="selo-estoque">3 em estoque</span>
+                </div>
+                <h2>Pelúcia Kuromi</h2>
+                <p class="preco">R$&nbsp;74,90</p>
+
+                <button class="btn-info" type="button" aria-expanded="false">Ver informações</button>
+                <div class="detalhes escondido">
+                    <p><strong>Tamanho:</strong> 28 cm</p>
+                    <p><strong>Material:</strong> Algodão hipoalergênico</p>
+                </div>
+
+                <div class="acoes">
+                    <button class="btn-comprar" type="button">Comprar</button>
+                    <button class="btn-devolver" type="button" disabled>Devolver</button>
+                </div>
+            </article>
+        </section>
+    </main>
+
+    <div class="fundo" id="fundo"></div>
+
+    <aside class="carrinho" id="carrinho" role="dialog" aria-modal="true" aria-labelledby="tituloCarrinho" inert>
+        <div class="carrinho-topo">
+            <h2 id="tituloCarrinho">Seu carrinho</h2>
+            <button class="btn-fechar" id="fecharCarrinho" type="button" aria-label="Fechar carrinho">✕</button>
+        </div>
+
+        <p class="carrinho-vazio" id="carrinhoVazio">Seu carrinho está vazio. Escolha uma pelúcia para começar.</p>
+        <ul class="itens-carrinho" id="itensCarrinho"></ul>
+
+        <div class="carrinho-rodape">
+            <p class="total">Total <strong id="totalCarrinho">R$&nbsp;0,00</strong></p>
+            <button class="btn-finalizar" id="finalizarCompra" type="button" disabled>Finalizar compra</button>
+            <button class="btn-esvaziar" id="esvaziarCarrinho" type="button" disabled>Esvaziar carrinho</button>
+        </div>
+    </aside>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
